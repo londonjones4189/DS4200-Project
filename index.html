@@ -108,17 +108,61 @@
     <p>Description of chart 3</p>
   </div>
 
-  <!-- Chart 4: Placeholder-->
-  <div class="chart-box" id="chart4">
-    <iframe src="chart4.html" title="Chart 4"></iframe>
-    <p>Description of chart 4</p>
-  </div>
+    <!-- Chart 4: Baseline vs. Actual Wait Time -->
+    <div class="chart-box" id="chart4">
+      <iframe src="chart4.html"
+        title="Baseline vs. Actual Wait Time by Line and Day Type">
+      </iframe>
 
-  <!-- Chart 5: Placeholder -->
-  <div class="chart-box" id="chart5">
-    <iframe src="chart5.html" title="Chart 5"></iframe>
-    <p>Description of chart 5</p>
-  </div>
+      <p>
+        This visualization compares passenger-weighted average baseline and actual
+        wait times across the Blue, Orange, and Red Lines on weekdays, weekends,
+        and holidays. The upper chart shows wait times in minutes, while the
+        lower chart displays the percentage difference from the baseline, making
+        relative service performance easier to compare.
+      </p>
+
+      <p>
+        The Red Line consistently exceeds its baseline across all three day types,
+        with the largest difference occurring on weekdays at 39.6%. In contrast,
+        the Blue and Orange Lines perform better than their baselines on weekends
+        and holidays. The Orange Line shows the best relative performance on
+        holidays, with actual wait times 17.8% lower than its baseline.
+      </p>
+    </div>
+
+    <!-- Chart 5: MBTA Service Reliability Over Time -->
+    <div class="chart-box" id="chart5">
+      <iframe src="chart5.html"
+        title="MBTA Service Reliability Over Time">
+      </iframe>
+
+      <p>
+        This interactive visualization examines how MBTA service reliability
+        changes throughout 2025. Daily excess wait time is calculated as the
+        passenger-weighted difference between actual and baseline wait times.
+        Thin lines represent daily fluctuations, while thicker lines show
+        seven-day rolling averages to make overall trends easier to identify.
+      </p>
+
+      <p>
+        Users can click on the legend to highlight a specific subway line and
+        drag across the lower chart to explore a selected date range.
+        These interactive features allow users to examine both annual trends
+        and specific periods of interest.
+      </p>
+
+      <p>
+        The Red Line generally experiences higher excess wait times, with a
+        noticeable peak in July. Although the Blue Line performs relatively
+        well overall, its maximum daily excess wait time reaches approximately
+        6.14 minutes. The Orange Line generally performs close to or below
+        its baseline during the second half of the year. These findings
+        highlight the importance of examining both long-term trends and
+        short-term fluctuations when evaluating service reliability.
+      </p>
+    </div>
+
 
   <!--Summary of your findings,-->
   <h2 id="findings">Summary of Findings</h2>
