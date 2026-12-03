@@ -19,11 +19,11 @@
         <li><a href="#data">Data Introduction</a></li>
         <li><a href="#references">References</a></li>
         <li><a href="#visualizations">Visualizations</a></li>
-        <li><a href="#chart1">Chart 1</a></li>
-        <li><a href="#chart2">Chart 2</a></li>
-        <li><a href="#chart3">Chart 3</a></li>
-        <li><a href="#chart4">Chart 4</a></li>
-        <li><a href="#chart5">Chart 5</a></li>
+        <li><a href="#chart1">Daily Ridership</a></li>
+        <li><a href="#chart2">Mean Wait & Travel Time</a></li>
+        <li><a href="#chart3">Weather Impact</a></li>
+        <li><a href="#chart4">nothing</a></li>
+        <li><a href="#chart5">nothing</a></li>
         <li class="terminal-stop"><a href="#findings">Findings</a></li>
       </ol>
     </nav>
@@ -55,7 +55,7 @@
   <p>For service reliability, the five_min_thresh, twenty_min_thresh, twenty_pct_thresh, and thirty_pct_thresh features measure the estimated share of passengers who arrived within specified limits of their baseline trip time. In other words, they show how close passengers' actual arrival times are to what the MBTA considers their expected travel times. These are related but not duplicated features, as each represents a different threshold.</p>
   <!--A paragraph introducing the data, including its size, source, and attributes-->
   <h2 id="data">Boston Weather Data Introduction</h2>
-  <p>Data Introduction</p>
+  <p>For the weather portion of our analysis, we used the <a href="https://open-meteo.com/en/docs/historical-weather-api?bounding_box=52.27,13.16,52.77,13.66&start_date=2025-01-01&end_date=2025-12-31&timezone=America%2FNew_York&latitude=42.3584&longitude=-71.0598&hourly=&temperature_unit=fahrenheit&wind_speed_unit=ms&precipitation_unit=inch&daily=temperature_2m_mean,precipitation_sum,rain_sum,snowfall_sum#hourly_weather_variables"> Historical Weather API</a> from Open-Meteo, which provides historical weather data for specific locations. We pulled daily weather data for Boston from January 1 to December 31, 2025, giving us 365 observations, with each row representing one day. The dataset includes four attributes. The date attribute records the date of each observation. The precipitation attribute gives the total amount of precipitation that fell that day in inches, including both rain and snow. The rain and snowfall attributes break this total down into the amount of rain and the amount of snowfall in inches. We used these three precipitation measures to classify each day as dry, rainy, snowy, or mixed rain and snow.</p>
 
   <!--At least two links to references-->
   <h2 id="references">References</h2>
@@ -81,7 +81,7 @@
 
   <!-- Chart 3: Scatter Plot for Weather Effects-->
   <div class="chart-box" id="chart3">
-    <h3 class="chart-heading">How weather affects wait times</h3>
+    <h3 class="chart-heading">Weather Impact</h3>
     <iframe src="chart3.html" title="Chart 3"></iframe>
     <p>This visualization compares each line's daily excess wait time, meaning how many minutes longer riders waited than the MBTA's scheduled baseline, across four weather conditions, which are dry, rain, snow, and mixed rain and snow. The dashed line at zero marks the baseline, so points above it represent days when riders waited longer than expected. The biggest takeaway is that the Red Line has the highest excess wait in every weather condition, with the largest delays on snowy days. On the Blue and Orange Lines, weather has a smaller effect. Rainy days show slightly lower excess wait than dry days, while snow and mixed precipitation are associated with slightly higher excess wait. Overall, weather appears to matter most for the Red Line, suggesting it may be able to handle winter conditions as well as the other lines.</p>
   </div>
