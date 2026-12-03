@@ -41,6 +41,17 @@ p {
   margin-right: var(--content-inset);
 }
 
+.page-content a {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.page-content a:hover,
+.page-content a:focus-visible {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 .blue-line {
   color: var(--blue-line);
 }
