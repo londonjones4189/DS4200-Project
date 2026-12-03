@@ -72,6 +72,7 @@ p {
   margin: 0 var(--content-inset) 8px;
 }
 
+
 .chart-box iframe {
   display: block;
   width: 100%;
@@ -81,6 +82,14 @@ p {
 
 #chart3 iframe {
   height: 430px;
+}
+
+#chart4 iframe {
+  height: 900px;
+}
+
+#chart5 iframe {
+  height: 750px;
 }
 
 .chart-box p {
