@@ -68,6 +68,10 @@ p {
   margin: 0 0 40px;
 }
 
+.chart-heading {
+  margin: 0 var(--content-inset) 8px;
+}
+
 .chart-box iframe {
   display: block;
   width: 100%;
@@ -75,9 +79,13 @@ p {
   border: 0;
 }
 
+#chart3 iframe {
+  height: 430px;
+}
+
 .chart-box p {
-  max-width: 70ch;
-  margin: 12px var(--content-inset) 0;
+  max-width: none;
+  margin: 4px var(--content-inset) 0;
 }
 
 .page-layout {
