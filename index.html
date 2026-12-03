@@ -36,16 +36,26 @@
     <span class="orange-line">Orange</span> and
     <span class="red-line">Red</span> Lines
   </h2>
-  <p> The Massachusetts Bay Transportation Authority (MBTA) plays a vital role in public transportation across Greater Boston, 
-    serving residents, commuters and university students. When trains don't arrive as expected, riders can experience delays in their commute.
-     This project investigates how reliable the Blue, Orange and Red Lines are by examining wait times across lines, route directions and time periods, 
-     along with how weather and location affect them. We examine which line has the lowest wait time, which has the most consistent wait times, which comes 
-     closest to its baseline, and how reliability changes with the time of year, weather and location.</p>
+  <p>The Massachusetts Bay Transportation Authority (MBTA) plays a vital role in 
+    public transportation across Greater Boston, serving residents, commuters and 
+    university students. When trains don't arrive as expected, riders can experience 
+    delays in their commute. We investigate  how reliable the Blue, Orange and Red Lines 
+    are by examining wait times across lines, route directions and time periods, along 
+    with how weather and location affect them. We examine which line has the lowest wait 
+    time, which has the most consistent wait times, which comes closest to its baseline, 
+    and how reliability changes with the time of year, weather and location</p>
       </div>
 
   <!--A paragraph introducing the data, including its size, source, and attributes-->
-  <h2 id="data">Data Introduction</h2>
+  <h2 id="data">MBTA Excess Trip Time Data Introduction</h2>
+  <p>For our analysis, we use the MBTA Heavy Rail Excess Trip Time dataset, published by the Massachusetts Bay Transportation Authority (MBTA) through the Massachusetts geoDOT Open Data Portal. The original data is recorded in half-hour blocks for each route and direction. We selected observations from January 1st to December 31st, 2025, and aggregated the half-hour blocks into daily summaries, for a total of 2,103 observations. Each row represents a summary of everything that happened on one line, heading one way, over one day. Not every calendar date appears in the data due to line shutdowns.</p>
+  <p>The dataset includes features describing when and where each observation occurred. The svc_date feature records the service date, while day categorizes the day as a weekday, Saturday, Sunday, or holiday. The route_id feature identifies the line (Blue, Orange, or Red), and dir_id identifies the direction of travel.</p>
+  <p>The remaining features describe passenger amount, travel times, and service reliability. The est_pax feature is the estimated number of passengers, averaged across the half-hour blocks in each day. The dataset also includes weighted baseline and actual trip, wait, and travel times, which we express as the average number of minutes per passenger. Baseline times represent the expected travel experience, while actual times reflect the estimated experience of each passenger.</p>
+  <p>For service reliability, the five_min_thresh, twenty_min_thresh, twenty_pct_thresh, and thirty_pct_thresh features measure the estimated share of passengers who arrived within specified limits of their baseline trip time. In other words, they show how close passengers' actual arrival times are to what the MBTA considers their expected travel times. These are related but not duplicated features, as each represents a different threshold.</p>
+  <!--A paragraph introducing the data, including its size, source, and attributes-->
+  <h2 id="data">Boston Weather Data Introduction</h2>
   <p>Data Introduction</p>
+
   <!--At least two links to references-->
   <h2 id="references">References</h2>
   <p><a href="https://www.proquest.com/docview/2431749228?accountid=12826&parentSessionId=g03MFIvPGAxSmpvJH5hZS%2B9Tt4C4TOgv9oxZGxMJ30c%3D&sourcetype=Scholarly%20Journals">Estimating Wait Time and Passenger Load in a Saturated Metro Network: A Data-Driven Approach </a></p>

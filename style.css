@@ -5,6 +5,7 @@
   --orange-line: #A85800;
   --red-line: #DA291C;
    --accent-color: #00666B;
+  --content-inset: 16px;
 }
 
 body {
@@ -12,11 +13,12 @@ body {
   color: var(--text-color);
   background-color: var(--page-bg);
   margin: 0;
+  line-height: 1.7;
 }
 
 .title {
   background-color: var(--title-bg);
-  padding: 24px 16px;
+  padding: 24px var(--content-inset);
   margin: 0 auto 24px;
 }
 
@@ -28,9 +30,15 @@ body {
   display: none;
 }
 
-.title p {
+p {
   max-width: 70ch;
   line-height: 1.7;
+}
+
+.page-content > h2,
+.page-content > p {
+  margin-left: var(--content-inset);
+  margin-right: var(--content-inset);
 }
 
 .blue-line {
@@ -51,7 +59,7 @@ body {
   gap: 16px;
   align-items: center;
   border: 1px solid #ccc;
-  padding: 16px;
+  padding: 16px var(--content-inset);
   margin-bottom: 24px;
 }
 
