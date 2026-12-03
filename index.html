@@ -3,43 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project Title</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>DS4200 Final Project</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Project Title</h1>
-  <p>Description of the project.</p>
+  <div class="page-layout">
+    <nav class="route-nav" aria-label="Table of contents">
+      <h2 class="route-nav-title">
+        <img class="route-nav-logo" src="mbta.svg" alt="">
+        <span class="route-nav-badge">OTPL</span>
+        <span>On This Page Line</span>
+      </h2>
+      <ol class="route-nav-list">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#data">Data</a></li>
+        <li><a href="#references">References</a></li>
+        <li><a href="#chart1">Chart 1</a></li>
+        <li><a href="#chart2">Chart 2</a></li>
+        <li><a href="#chart3">Chart 3</a></li>
+        <li><a href="#chart4">Chart 4</a></li>
+        <li><a href="#chart5">Chart 5</a></li>
+        <li class="terminal-stop"><a href="#findings">Findings</a></li>
+      </ol>
+    </nav>
 
+    <main class="page-content">
+  <!--An overall introduction to your project, including the topic and tasks-->
+  <div class="title" id="overview">
+  <h1>Is the MBTA Reliable?</h1>
+  <h2>How time of year, weather and location affect <br class="first-subtitle-break"> wait times on the <br class="split-subtitle-break">
+    <span class="blue-line">Blue</span>,
+    <span class="orange-line">Orange</span> and
+    <span class="red-line">Red</span> Lines
+  </h2>
+  <p> The Massachusetts Bay Transportation Authority (MBTA) plays a vital role in public transportation across Greater Boston, 
+    serving residents, commuters and university students. When trains don't arrive as expected, riders can experience delays in their commute.
+     This project investigates how reliable the Blue, Orange and Red Lines are by examining wait times across lines, route directions and time periods, 
+     along with how weather and location affect them. We examine which line has the lowest wait time, which has the most consistent wait times, which comes 
+     closest to its baseline, and how reliability changes with the time of year, weather and location.</p>
+      </div>
+
+  <!--A paragraph introducing the data, including its size, source, and attributes-->
+  <h2 id="data">Data Introduction</h2>
+  <p>Data Introduction</p>
+  <!--At least two links to references-->
+  <h2 id="references">References</h2>
+  <p><a href="https://www.proquest.com/docview/2431749228?accountid=12826&parentSessionId=g03MFIvPGAxSmpvJH5hZS%2B9Tt4C4TOgv9oxZGxMJ30c%3D&sourcetype=Scholarly%20Journals">Estimating Wait Time and Passenger Load in a Saturated Metro Network: A Data-Driven Approach </a></p>
+  <p><a href="https://www.tandfonline.com/doi/full/10.1080/13658816.2019.1605075">Getting Charlie off the MTA: a multiobjective optimization method to account for cost constraints in public transit accessibility metrics. </a></p>
+
+
+  <!--At least 5 data visualizations-->
   <!-- Chart 1: Placeholder-->
-  <div class="chart-box">
+  <div class="chart-box" id="chart1">
     <iframe src="chart1.html" title="Chart 1"></iframe>
     <p>Description of chart 1</p>
   </div>
 
   <!-- Chart 2: Placeholder-->
-  <div class="chart-box">
+  <div class="chart-box" id="chart2">
     <iframe src="chart2.html" title="Chart 2"></iframe>
     <p>Description of chart 2</p>
   </div>
 
   <!-- Chart 3: Placeholder-->
-  <div class="chart-box">
+  <div class="chart-box" id="chart3">
     <iframe src="chart3.html" title="Chart 3"></iframe>
     <p>Description of chart 3</p>
   </div>
 
   <!-- Chart 4: Placeholder-->
-  <div class="chart-box">
+  <div class="chart-box" id="chart4">
     <iframe src="chart4.html" title="Chart 4"></iframe>
     <p>Description of chart 4</p>
   </div>
 
   <!-- Chart 5: Placeholder -->
-  <div class="chart-box">
+  <div class="chart-box" id="chart5">
     <iframe src="chart5.html" title="Chart 5"></iframe>
     <p>Description of chart 5</p>
   </div>
 
+  <!--Summary of your findings,-->
+  <h2 id="findings">Summary of Findings</h2>
+  <p>Summary of Findings</p>
+
   <script src="interactivity.js"></script>
+    </main>
+  </div>
 </body>
 </html>
