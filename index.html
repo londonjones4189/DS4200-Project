@@ -19,11 +19,11 @@
         <li><a href="#data">Data Introduction</a></li>
         <li><a href="#references">References</a></li>
         <li><a href="#visualizations">Visualizations</a></li>
+        <li><a href="#chart2">Mean Wait &amp; Travel Time</a></li>
         <li><a href="#chart1">Daily Ridership</a></li>
-        <li><a href="#chart2">Mean Wait & Travel Time</a></li>
-        <li><a href="#chart3">Weather Impact</a></li>
         <li><a href="#chart4">Wait Time Comparison</a></li>
         <li><a href="#chart5">Service Reliability</a></li>
+        <li><a href="#chart3">Weather Impact</a></li>
         <li class="terminal-stop"><a href="#findings">Findings</a></li>
       </ol>
     </nav>
@@ -55,7 +55,9 @@
   <p>For service reliability, the five_min_thresh, twenty_min_thresh, twenty_pct_thresh, and thirty_pct_thresh features measure the estimated share of passengers who arrived within specified limits of their baseline trip time. In other words, they show how close passengers' actual arrival times are to what the MBTA considers their expected travel times. These are related but not duplicated features, as each represents a different threshold.</p>
   <!--A paragraph introducing the data, including its size, source, and attributes-->
   <h2 id="data">Boston Weather Data Introduction</h2>
-  <p>Data Introduction</p>
+  <p>For the weather portion of our analysis, we used the <a href=" https://open-meteo.com/en/docs/historical-weather-api?bounding_box=52.27,13.16,52.77,13.66&start_date=2025-01-01&end_date=2025-12-31&timezone=America%2FNew_York&latitude=42.3584&longitude=-71.0598&hourly=&temperature_unit=fahrenheit&wind_speed_unit=ms&precipitation_unit=inch&daily=temperature_2m_mean,precipitation_sum,rain_sum,snowfall_sum#hourly_weather_variables
+">Historical Weather API</a> from Open-Meteo, which provides historical weather data for specific locations. We pulled daily weather data for Boston from January 1 to December 31, 2025, giving us 365 observations, with each row representing one day. The dataset includes four attributes. The date attribute records the date of each observation. The precipitation attribute gives the total amount of precipitation that fell that day in inches, including both rain and snow. The rain and snowfall attributes break this total down into the amount of rain and the amount of snowfall in inches. We used these three precipitation measures to classify each day as dry, rainy, snowy, or mixed rain and snow.
+</p>
 
   <!--At least two links to references-->
   <h2 id="references">References</h2>
@@ -64,8 +66,28 @@
 
 
   <!--At least 5 data visualizations-->
-  <!-- Chart 1: Placeholder-->
+  <h2 id="visualizations">Data Visualizations</h2>
+
+  <div class="chart-box" id="chart2">
+    <h3 class="chart-heading">Mean Wait &amp; Travel Time</h3>
+    <iframe src="chart2.html" title="Chart 2"></iframe>
+    <p>This visualization illustrates how both wait and travel times vary based on day of the week and month between each of
+    the three heavy rail lines. For each line, wait time is noticeably higher on Fridays and Saturdays than on other days of
+    the week. On the Blue and Orange lines the highest wait times occurred on Fridays and Saturdays in January through
+    March, whereas on the Red line the highest wait times are more scattered across the heatmap, with high values across
+    multiple days and months. In general, the autumn months seemed to have lower wait times across all lines. Day of the
+    week has the opposite effect on travel time than on wait time: Fridays and Saturdays have noticeably lower travel times
+    than the rest of the week. The summer months are a particular standout, with travel times being at their lowest on
+    Fridays/Saturdays in July on the Red line and August on the Blue and Orange lines. These lowered summer travel times are
+    most pronounced on Fridays and Saturdays however, with other days of the week having consistent travel times between
+    months. The main takeaways are that wait and travel times are highest on the Red Line and lowest on the Blue Line,
+    Fridays and Saturdays have the highest wait times and the shortest travel times, and the effect of the seasons on wait
+    and travel times is not obvious (though autumn seems to have slightly lower wait times).
+</p>
+  </div>
+ 
   <div class="chart-box" id="chart1">
+    <h3 class="chart-heading">Daily Ridership</h3>
     <iframe src="chart1.html" title="Chart 1"></iframe>
     <p>This visualization demonstrates how the average daily ridership of each of the transit lines changes from month to
     month, with an option to view the average daily ridership for the entire year as well. The line thickness encodes the
@@ -84,32 +106,8 @@
 </p>
   </div>
 
-  <!-- Chart 2: Placeholder-->
-  <div class="chart-box" id="chart2">
-    <iframe src="chart2.html" title="Chart 2"></iframe>
-    <p>This visualization illustrates how both wait and travel times vary based on day of the week and month between each of
-    the three heavy rail lines. For each line, wait time is noticeably higher on Fridays and Saturdays than on other days of
-    the week. On the Blue and Orange lines the highest wait times occurred on Fridays and Saturdays in January through
-    March, whereas on the Red line the highest wait times are more scattered across the heatmap, with high values across
-    multiple days and months. In general, the autumn months seemed to have lower wait times across all lines. Day of the
-    week has the opposite effect on travel time than on wait time: Fridays and Saturdays have noticeably lower travel times
-    than the rest of the week. The summer months are a particular standout, with travel times being at their lowest on
-    Fridays/Saturdays in July on the Red line and August on the Blue and Orange lines. These lowered summer travel times are
-    most pronounced on Fridays and Saturdays however, with other days of the week having consistent travel times between
-    months. The main takeaways are that wait and travel times are highest on the Red Line and lowest on the Blue Line,
-    Fridays and Saturdays have the highest wait times and the shortest travel times, and the effect of the seasons on wait
-    and travel times is not obvious (though autumn seems to have slightly lower wait times).
-</p>
-  </div>
-
-  <!-- Chart 3: Placeholder-->
-  <div class="chart-box" id="chart3">
-    <iframe src="chart3.html" title="Chart 3"></iframe>
-    <p>Description of chart 3</p>
-  </div>
-
-    <!-- Chart 4: Baseline vs. Actual Wait Time -->
     <div class="chart-box" id="chart4">
+      <h3 class="chart-heading">Wait Time Comparison</h3>
       <iframe src="chart4.html"
         title="Baseline vs. Actual Wait Time by Line and Day Type">
       </iframe>
@@ -131,8 +129,8 @@
       </p>
     </div>
 
-    <!-- Chart 5: MBTA Service Reliability Over Time -->
     <div class="chart-box" id="chart5">
+      <h3 class="chart-heading">Service Reliability</h3>
       <iframe src="chart5.html"
         title="MBTA Service Reliability Over Time">
       </iframe>
@@ -162,6 +160,12 @@
         short-term fluctuations when evaluating service reliability.
       </p>
     </div>
+
+  <div class="chart-box" id="chart3">
+    <h3 class="chart-heading">Weather Impact</h3>
+    <iframe src="chart3.html" title="Weather Impact"></iframe>
+    <p>This visualization compares each line's daily excess wait time, meaning how many minutes longer riders waited than the MBTA's scheduled baseline, across four weather conditions, which are dry, rain, snow, and mixed rain and snow. The dashed line at zero marks the baseline, so points above it represent days when riders waited longer than expected. The biggest takeaway is that the Red Line has the highest excess wait in every weather condition, with the largest delays on snowy days. On the Blue and Orange Lines, weather has a smaller effect. Rainy days show slightly lower excess wait than dry days, while snow and mixed precipitation are associated with slightly higher excess wait. Overall, weather appears to matter most for the Red Line, suggesting it may be able to handle winter conditions as well as the other lines.</p>
+  </div>
 
 
   <!--Summary of your findings,-->
