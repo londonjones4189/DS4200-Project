@@ -53,6 +53,10 @@
   <p>The dataset includes features describing when and where each observation occurred. The svc_date feature records the service date, while day categorizes the day as a weekday, Saturday, Sunday, or holiday. The route_id feature identifies the line (Blue, Orange, or Red), and dir_id identifies the direction of travel.</p>
   <p>The remaining features describe passenger amount, travel times, and service reliability. The est_pax feature is the estimated number of passengers, averaged across the half-hour blocks in each day. The dataset also includes weighted baseline and actual trip, wait, and travel times, which we express as the average number of minutes per passenger. Baseline times represent the expected travel experience, while actual times reflect the estimated experience of each passenger.</p>
   <p>For service reliability, the five_min_thresh, twenty_min_thresh, twenty_pct_thresh, and thirty_pct_thresh features measure the estimated share of passengers who arrived within specified limits of their baseline trip time. In other words, they show how close passengers' actual arrival times are to what the MBTA considers their expected travel times. These are related but not duplicated features, as each represents a different threshold.</p>
+  <p>Additionally, this <a href="https://gis.data.mass.gov/maps/c191776966cd44dc8c5ad81e34cf76f8/about"> MBTA Systemwide GTFS Map</a> provided the spatial data used to create a map of the heavy rail lines used
+  in one of our visualizations. It contains data on the entirety of the MBTA’s routes, so we isolated it to just the three
+  transit lines we studied.
+</p>
   <!--A paragraph introducing the data, including its size, source, and attributes-->
   <h2 id="data">Boston Weather Data Introduction</h2>
   <p>Data Introduction</p>
