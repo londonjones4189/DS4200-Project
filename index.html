@@ -19,11 +19,11 @@
         <li><a href="#data">Data Introduction</a></li>
         <li><a href="#references">References</a></li>
         <li><a href="#visualizations">Visualizations</a></li>
+        <li><a href="#chart2">Mean Wait &amp; Travel Time</a></li>
         <li><a href="#chart1">Daily Ridership</a></li>
-        <li><a href="#chart2">Mean Wait & Travel Time</a></li>
+        <li><a href="#chart4">Wait Time Comparison</a></li>
+        <li><a href="#chart5">Service Reliability</a></li>
         <li><a href="#chart3">Weather Impact</a></li>
-        <li><a href="#chart4">nothing</a></li>
-        <li><a href="#chart5">nothing</a></li>
         <li class="terminal-stop"><a href="#findings">Findings</a></li>
       </ol>
     </nav>
@@ -59,7 +59,9 @@
 </p>
   <!--A paragraph introducing the data, including its size, source, and attributes-->
   <h2 id="data">Boston Weather Data Introduction</h2>
-  <p>Data Introduction</p>
+  <p>For the weather portion of our analysis, we used the <a href=" https://open-meteo.com/en/docs/historical-weather-api?bounding_box=52.27,13.16,52.77,13.66&start_date=2025-01-01&end_date=2025-12-31&timezone=America%2FNew_York&latitude=42.3584&longitude=-71.0598&hourly=&temperature_unit=fahrenheit&wind_speed_unit=ms&precipitation_unit=inch&daily=temperature_2m_mean,precipitation_sum,rain_sum,snowfall_sum#hourly_weather_variables
+">Historical Weather API</a> from Open-Meteo, which provides historical weather data for specific locations. We pulled daily weather data for Boston from January 1 to December 31, 2025, giving us 365 observations, with each row representing one day. The dataset includes four attributes. The date attribute records the date of each observation. The precipitation attribute gives the total amount of precipitation that fell that day in inches, including both rain and snow. The rain and snowfall attributes break this total down into the amount of rain and the amount of snowfall in inches. We used these three precipitation measures to classify each day as dry, rainy, snowy, or mixed rain and snow.
+</p>
 
   <!--At least two links to references-->
   <h2 id="references">References</h2>
@@ -68,8 +70,28 @@
 
 
   <!--At least 5 data visualizations-->
-  <!-- Chart 1: Placeholder-->
+  <h2 id="visualizations">Data Visualizations</h2>
+
+  <div class="chart-box" id="chart2">
+    <h3 class="chart-heading">Mean Wait &amp; Travel Time</h3>
+    <iframe src="chart2.html" title="Chart 2"></iframe>
+    <p>This visualization illustrates how both wait and travel times vary based on day of the week and month between each of
+    the three heavy rail lines. For each line, wait time is noticeably higher on Fridays and Saturdays than on other days of
+    the week. On the Blue and Orange lines the highest wait times occurred on Fridays and Saturdays in January through
+    March, whereas on the Red line the highest wait times are more scattered across the heatmap, with high values across
+    multiple days and months. In general, the autumn months seemed to have lower wait times across all lines. Day of the
+    week has the opposite effect on travel time than on wait time: Fridays and Saturdays have noticeably lower travel times
+    than the rest of the week. The summer months are a particular standout, with travel times being at their lowest on
+    Fridays/Saturdays in July on the Red line and August on the Blue and Orange lines. These lowered summer travel times are
+    most pronounced on Fridays and Saturdays however, with other days of the week having consistent travel times between
+    months. The main takeaways are that wait and travel times are highest on the Red Line and lowest on the Blue Line,
+    Fridays and Saturdays have the highest wait times and the shortest travel times, and the effect of the seasons on wait
+    and travel times is not obvious (though autumn seems to have slightly lower wait times).
+</p>
+  </div>
+ 
   <div class="chart-box" id="chart1">
+    <h3 class="chart-heading">Daily Ridership</h3>
     <iframe src="chart1.html" title="Chart 1"></iframe>
     <p>This visualization demonstrates how the average daily ridership of each of the transit lines changes from month to
     month, with an option to view the average daily ridership for the entire year as well. The line thickness encodes the
@@ -88,46 +110,74 @@
 </p>
   </div>
 
-  <!-- Chart 2: Placeholder-->
-  <div class="chart-box" id="chart2">
-    <iframe src="chart2.html" title="Chart 2"></iframe>
-    <p>This visualization illustrates how both wait and travel times vary based on day of the week and month between each of
-    the three heavy rail lines. For each line, wait time is noticeably higher on Fridays and Saturdays than on other days of
-    the week. On the Blue and Orange lines the highest wait times occurred on Fridays and Saturdays in January through
-    March, whereas on the Red line the highest wait times are more scattered across the heatmap, with high values across
-    multiple days and months. In general, the autumn months seemed to have lower wait times across all lines. Day of the
-    week has the opposite effect on travel time than on wait time: Fridays and Saturdays have noticeably lower travel times
-    than the rest of the week. The summer months are a particular standout, with travel times being at their lowest on
-    Fridays/Saturdays in July on the Red line and August on the Blue and Orange lines. These lowered summer travel times are
-    most pronounced on Fridays and Saturdays however, with other days of the week having consistent travel times between
-    months. The main takeaways are that wait and travel times are highest on the Red Line and lowest on the Blue Line,
-    Fridays and Saturdays have the highest wait times and the shortest travel times, and the effect of the seasons on wait
-    and travel times is not obvious (though autumn seems to have slightly lower wait times).
-</p>
-  </div>
+    <div class="chart-box" id="chart4">
+      <h3 class="chart-heading">Wait Time Comparison</h3>
+      <iframe src="chart4.html"
+        title="Baseline vs. Actual Wait Time by Line and Day Type">
+      </iframe>
 
-  <!-- Chart 3: Placeholder-->
+      <p>
+        This visualization compares passenger-weighted average baseline and actual
+        wait times across the Blue, Orange, and Red Lines on weekdays, weekends,
+        and holidays. The upper chart shows wait times in minutes, while the
+        lower chart displays the percentage difference from the baseline, making
+        relative service performance easier to compare.
+      </p>
+
+      <p>
+        The Red Line consistently exceeds its baseline across all three day types,
+        with the largest difference occurring on weekdays at 39.6%. In contrast,
+        the Blue and Orange Lines perform better than their baselines on weekends
+        and holidays. The Orange Line shows the best relative performance on
+        holidays, with actual wait times 17.8% lower than its baseline.
+      </p>
+    </div>
+
+    <div class="chart-box" id="chart5">
+      <h3 class="chart-heading">Service Reliability</h3>
+      <iframe src="chart5.html"
+        title="MBTA Service Reliability Over Time">
+      </iframe>
+
+      <p>
+        This interactive visualization examines how MBTA service reliability
+        changes throughout 2025. Daily excess wait time is calculated as the
+        passenger-weighted difference between actual and baseline wait times.
+        Thin lines represent daily fluctuations, while thicker lines show
+        seven-day rolling averages to make overall trends easier to identify.
+      </p>
+
+      <p>
+        Users can click on the legend to highlight a specific subway line and
+        drag across the lower chart to explore a selected date range.
+        These interactive features allow users to examine both annual trends
+        and specific periods of interest.
+      </p>
+
+      <p>
+        The Red Line generally experiences higher excess wait times, with a
+        noticeable peak in July. Although the Blue Line performs relatively
+        well overall, its maximum daily excess wait time reaches approximately
+        6.14 minutes. The Orange Line generally performs close to or below
+        its baseline during the second half of the year. These findings
+        highlight the importance of examining both long-term trends and
+        short-term fluctuations when evaluating service reliability.
+      </p>
+    </div>
+
   <div class="chart-box" id="chart3">
-    <iframe src="chart3.html" title="Chart 3"></iframe>
-    <p>Description of chart 3</p>
+    <h3 class="chart-heading">Weather Impact</h3>
+    <iframe src="chart3.html" title="Weather Impact"></iframe>
+    <p>This visualization compares each line's daily excess wait time, meaning how many minutes longer riders waited than the MBTA's scheduled baseline, across four weather conditions, which are dry, rain, snow, and mixed rain and snow. The dashed line at zero marks the baseline, so points above it represent days when riders waited longer than expected. The biggest takeaway is that the Red Line has the highest excess wait in every weather condition, with the largest delays on snowy days. On the Blue and Orange Lines, weather has a smaller effect. Rainy days show slightly lower excess wait than dry days, while snow and mixed precipitation are associated with slightly higher excess wait. Overall, weather appears to matter most for the Red Line, suggesting it may be able to handle winter conditions as well as the other lines.</p>
   </div>
 
-  <!-- Chart 4: Placeholder-->
-  <div class="chart-box" id="chart4">
-    <iframe src="chart4.html" title="Chart 4"></iframe>
-    <p>Description of chart 4</p>
-  </div>
 
-  <!-- Chart 5: Placeholder -->
-  <div class="chart-box" id="chart5">
-    <iframe src="chart5.html" title="Chart 5"></iframe>
-    <p>Description of chart 5</p>
-  </div>
-
-  <!--Summary of your findings,-->
+  <!--Summary of your findings,--> 
   <h2 id="findings">Summary of Findings</h2>
-  <p>Summary of Findings</p>
-
+  <p>Our analysis found that the Blue Line was the most reliable of the MBTA's three heavy rail lines in 2025, while the Red Line was the least reliable. The Mean Wait &amp; Travel Time visualization shows the Red Line with the highest wait and travel times and the Blue Line with the lowest. The Wait Time Comparison chart adds further detail. In this chart we see the Red Line exceeded its baseline wait time on every day type, by as much as 39.6% on weekdays, while the Blue Line had the lowest wait times across all day types. The Orange Line fell in between, and actually beat its baseline wait time on weekends and holidays.</p>
+  <p>Reliability also varied over the course of the year. In the Service Reliability visualization, the Red Line had the highest excess wait time throughout the year, peaking in July, while the Blue and Orange Lines remained lower apart from a few brief spikes. Ridership also changed throughout the year. The Daily Ridership chart shows similar ridership patterns across the lines, lowest in January and peaking in October, with the Red Line carrying the most passengers every month.</p>
+  <p>Weather affects reliability as well. According to the Weather Impact visualization, weather had only a small effect on the Blue and Orange Lines, but the Red Line had the highest excess wait in every condition, with its longest delays on snowy days.</p>
+  <p>These findings suggest that the most reliable times to ride the Red Line are autumn weekends and holidays without snow. Autumn brings lower wait times across the system, weekends and holidays show the smallest gap from baseline, and snow is when the Red Line's delays are at their worst.</p>
   <script src="interactivity.js"></script>
     </main>
   </div>

@@ -2,7 +2,7 @@
   --page-bg: #F7F7F7;
   --text-color: #222222;
   --blue-line: #003DA5;
-  --orange-line: #A85800;
+  --orange-line: #ED8B00;
   --red-line: #DA291C;
    --accent-color: #00666B;
   --content-inset: 16px;
@@ -72,6 +72,7 @@ p {
   margin: 0 var(--content-inset) 8px;
 }
 
+
 .chart-box iframe {
   display: block;
   width: 100%;
@@ -81,6 +82,14 @@ p {
 
 #chart3 iframe {
   height: 430px;
+}
+
+#chart4 iframe {
+  height: 900px;
+}
+
+#chart5 iframe {
+  height: 750px;
 }
 
 .chart-box p {
