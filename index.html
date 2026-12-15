@@ -55,7 +55,7 @@
   <p>For service reliability, the five_min_thresh, twenty_min_thresh, twenty_pct_thresh, and thirty_pct_thresh features measure the estimated share of passengers who arrived within specified limits of their baseline trip time. In other words, they show how close passengers' actual arrival times are to what the MBTA considers their expected travel times. These are related but not duplicated features, as each represents a different threshold.</p>
   <p>Additionally, this <a href="https://gis.data.mass.gov/maps/c191776966cd44dc8c5ad81e34cf76f8/about"> MBTA Systemwide GTFS Map</a> provided the spatial data used to create a map of the heavy rail lines used
   in one of our visualizations. It contains data on the entirety of the MBTA’s routes, so we isolated it to just the three
-  transit lines we studied.
+  transit lines we studied. Municipality data was sourced from this <a href="https://www.mass.gov/info-details/massgis-data-municipalities">MassGIS datalayer</a>.
 </p>
   <!--A paragraph introducing the data, including its size, source, and attributes-->
   <h2 id="data">Boston Weather Data Introduction</h2>
@@ -146,6 +146,29 @@
         holidays, with actual wait times 17.8% lower than its baseline. 
         The error bars also show that actual wait times are generally more variable than 
         baseline wait times, with the Orange Line showing particularly high variability on holidays.
+      </p>
+    </div>
+
+    <div class="chart-box" id="chart2">
+      <h3 class="chart-heading">Mean Wait &amp; Travel Time</h3>
+      <iframe src="chart2.html" title="Chart 2"></iframe>
+      <p>This visualization illustrates how both wait and travel times vary based on day of the week and month between each
+        of
+        the three heavy rail lines. For each line, wait time is noticeably higher on Fridays and Saturdays than on other
+        days of
+        the week. On the Blue and Orange lines the highest wait times occurred on Fridays and Saturdays in January through
+        March, whereas on the Red line the highest wait times are more scattered across the heatmap, with high values across
+        multiple days and months. In general, the autumn months seemed to have lower wait times across all lines. Day of the
+        week has the opposite effect on travel time than on wait time: Fridays and Saturdays have noticeably lower travel
+        times
+        than the rest of the week. The summer months are a particular standout, with travel times being at their lowest on
+        Fridays/Saturdays in July on the Red line and August on the Blue and Orange lines. These lowered summer travel times
+        are
+        most pronounced on Fridays and Saturdays however, with other days of the week having consistent travel times between
+        months. The main takeaways are that wait and travel times are highest on the Red Line and lowest on the Blue Line,
+        Fridays and Saturdays have the highest wait times and the shortest travel times, and the effect of the seasons on
+        wait
+        and travel times is not obvious (though autumn seems to have slightly lower wait times).
       </p>
     </div>
 
