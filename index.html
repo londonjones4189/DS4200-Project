@@ -55,13 +55,25 @@
   <p>For service reliability, the five_min_thresh, twenty_min_thresh, twenty_pct_thresh, and thirty_pct_thresh features measure the estimated share of passengers who arrived within specified limits of their baseline trip time. In other words, they show how close passengers' actual arrival times are to what the MBTA considers their expected travel times. These are related but not duplicated features, as each represents a different threshold.</p>
   <p>Additionally, this <a href="https://gis.data.mass.gov/maps/c191776966cd44dc8c5ad81e34cf76f8/about"> MBTA Systemwide GTFS Map</a> provided the spatial data used to create a map of the heavy rail lines used
   in one of our visualizations. It contains data on the entirety of the MBTA’s routes, so we isolated it to just the three
-  transit lines we studied. Municipality data was sourced from this <a href="https://www.mass.gov/info-details/massgis-data-municipalities">MassGIS datalayer</a>.
+  transit lines we studied. Municipality data was sourced from this <a href="https://www.mass.gov/info-details/massgis-data-municipalities">MassGIS
+    datalayer</a>.
 </p>
   <!--A paragraph introducing the data, including its size, source, and attributes-->
   <h2 id="data">Boston Weather Data Introduction</h2>
-  <p>For the weather portion of our analysis, we used the <a href=" https://open-meteo.com/en/docs/historical-weather-api?bounding_box=52.27,13.16,52.77,13.66&start_date=2025-01-01&end_date=2025-12-31&timezone=America%2FNew_York&latitude=42.3584&longitude=-71.0598&hourly=&temperature_unit=fahrenheit&wind_speed_unit=ms&precipitation_unit=inch&daily=temperature_2m_mean,precipitation_sum,rain_sum,snowfall_sum#hourly_weather_variables
-">Historical Weather API</a> from Open-Meteo, which provides historical weather data for specific locations. We pulled daily weather data for Boston from January 1 to December 31, 2025, giving us 365 observations, with each row representing one day. The dataset includes four attributes. The date attribute records the date of each observation. The precipitation attribute gives the total amount of precipitation that fell that day in inches, including both rain and snow. The rain and snowfall attributes break this total down into the amount of rain and the amount of snowfall in inches. We used these three precipitation measures to classify each day as dry, rainy, snowy, or mixed rain and snow.
-</p>
+  <p>
+    For the weather portion of our analysis, we used the
+    <a href=" https://open-meteo.com/en/docs/historical-weather-api?bounding_box=52.27,13.16,52.77,13.66&start_date=2025-01-01&end_date=2025-12-31&timezone=America%2FNew_York&latitude=42.3584&longitude=-71.0598&hourly=&temperature_unit=fahrenheit&wind_speed_unit=ms&precipitation_unit=inch&daily=temperature_2m_mean,precipitation_sum,rain_sum,snowfall_sum#hourly_weather_variables
+">Historical Weather API</a>
+    from Open-Meteo, which provides historical weather data for specific locations. We pulled daily weather data for Boston from
+    January 1 to December 31, 2025, giving us 365 observations, with each row representing one day.
+  </p>
+  <p>
+    The dataset captures daily precipitation conditions through measurements of total precipitation, rainfall, and snowfall,
+    all expressed in inches. Total precipitation represents the combined amount of rain and snow recorded throughout the day,
+    while the other two measurements distinguish between the contributions of each. We used these measurements to classify each
+    day into one of four weather categories: dry, rainy, snowy, or mixed rain and snow. These categories allow us to examine how
+    different precipitation conditions relate to MBTA service performance.
+  </p>
 
   <!--At least two links to references-->
   <h2 id="references">References</h2>
