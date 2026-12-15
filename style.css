@@ -72,6 +72,26 @@ p {
   margin: 0 var(--content-inset) 8px;
 }
 
+.chart-instructions {
+  margin: 12px var(--content-inset);
+  padding: 12px 16px;
+  border: 1px solid rgb(0 102 107 / 28%);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 4px;
+  background-color: rgb(0 102 107 / 10%);
+}
+
+.chart-instructions h4 {
+  margin: 0 0 4px;
+  color: var(--accent-color);
+  font-size: 1rem;
+}
+
+.chart-instructions p {
+  max-width: none;
+  margin: 0;
+}
+
 
 .chart-box iframe {
   display: block;
