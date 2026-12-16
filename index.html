@@ -19,9 +19,9 @@
         <li><a href="#data">Data Introduction</a></li>
         <li><a href="#references">References</a></li>
         <li><a href="#visualizations">Visualizations</a></li>
-        <li><a href="#chart2">Mean Wait &amp; Travel Time</a></li>
         <li><a href="#chart1">Daily Ridership</a></li>
         <li><a href="#chart4">Wait Time Comparison</a></li>
+        <li><a href="#chart2">Mean Wait &amp; Travel Time</a></li>
         <li><a href="#chart5">Service Reliability</a></li>
         <li><a href="#chart3">Weather Impact</a></li>
         <li class="terminal-stop"><a href="#findings">Findings</a></li>
@@ -50,27 +50,22 @@
   <!--A paragraph introducing the data, including its size, source, and attributes-->
   <h2 id="data">MBTA Excess Trip Time Data Introduction</h2>
   <p>For our analysis, we pulled from the <a href="https://mbta-massdot.opendata.arcgis.com/datasets/031c3392b4fd46baad54fcceb9fb4254/about"> MBTA Heavy Rail Excess Trip Time</a> dataset, published by the Massachusetts Bay Transportation Authority (MBTA) through the Massachusetts geoDOT Open Data Portal. The original data is recorded in half-hour blocks for each route and direction. We selected observations from January 1st to December 31st, 2025, and aggregated the half-hour blocks into daily summaries, for a total of 2,103 observations. Each row represents a summary of everything that happened on one line, heading one way, over one day. Not every calendar date appears in the dataset. In particular, data are missing on April 8–9 and April 14–15, 2025. The exact reason for these missing records is unknown. Since the seven-day rolling average requires at least five valid daily observations, insufficient data result in a gap in the Service Reliability visualization in mid-April. </p>
-  <p>The dataset includes features describing when and where each observation occurred. The svc_date feature records the service date, while day categorizes the day as a weekday, Saturday, Sunday, or holiday. The route_id feature identifies the line (Blue, Orange, or Red), and dir_id identifies the direction of travel.</p>
-  <p>The remaining features describe passenger amount, travel times, and service reliability. The est_pax feature is the estimated number of passengers, averaged across the half-hour blocks in each day. The dataset also includes weighted baseline and actual trip, wait, and travel times, which we express as the average number of minutes per passenger. Baseline times represent the expected travel experience, while actual times reflect the estimated experience of each passenger.</p>
-  <p>For service reliability, the five_min_thresh, twenty_min_thresh, twenty_pct_thresh, and thirty_pct_thresh features measure the estimated share of passengers who arrived within specified limits of their baseline trip time. In other words, they show how close passengers' actual arrival times are to what the MBTA considers their expected travel times. These are related but not duplicated features, as each represents a different threshold.</p>
-  <p>Additionally, this <a href="https://gis.data.mass.gov/maps/c191776966cd44dc8c5ad81e34cf76f8/about"> MBTA Systemwide GTFS Map</a> provided the spatial data used to create a map of the heavy rail lines used
-  in one of our visualizations. It contains data on the entirety of the MBTA’s routes, so we isolated it to just the three
-  transit lines we studied. Municipality data was sourced from this <a href="https://www.mass.gov/info-details/massgis-data-municipalities">MassGIS
-    datalayer</a>.
-</p>
+  <p>The dataset includes time and route information describing when and where each observation occurred. For each observation, it records the service date and whether that date fell on a weekday, Saturday, Sunday, or holiday. It also identifies the line (Blue, Orange, or Red) and the direction of travel.</p>
+  <p>The remaining data describe ridership, travel times, and service reliability. Ridership is measured as the estimated number of passengers, averaged across the half-hour blocks in each day. The dataset also includes baseline and actual measures of trip, wait, and travel times, which we express as the average number of minutes per passenger. Baseline times represent the expected travel experience, while actual times reflect the estimated experience of each passenger.</p>
+  <p>The dataset also includes several service reliability indicators, which measure the estimated share of passengers who arrived within set limits of their baseline trip time. Two of these limits are fixed amounts of extra time (five and twenty minutes), and two are percentages of the baseline trip (20% and 30%). In other words, these indicators show how close passengers' actual arrival times are to what the MBTA considers their expected travel times. They are related but not duplicates, since each uses a different threshold.</p>
+  <p>Additionally, this <a href="https://gis.data.mass.gov/maps/c191776966cd44dc8c5ad81e34cf76f8/about">MBTA Systemwide GTFS Map</a> provided the spatial data used to create a map of the heavy rail lines in one of our visualizations. It contains data on all of the MBTA's routes, so we narrowed it to the three lines we studied. Municipality data was sourced from this <a href="https://www.mass.gov/info-details/massgis-data-municipalities">MassGIS data layer</a>.</p>
   <!--A paragraph introducing the data, including its size, source, and attributes-->
   <h2 id="data">Boston Weather Data Introduction</h2>
   <p>
     For the weather portion of our analysis, we used the
-    <a href=" https://open-meteo.com/en/docs/historical-weather-api?bounding_box=52.27,13.16,52.77,13.66&start_date=2025-01-01&end_date=2025-12-31&timezone=America%2FNew_York&latitude=42.3584&longitude=-71.0598&hourly=&temperature_unit=fahrenheit&wind_speed_unit=ms&precipitation_unit=inch&daily=temperature_2m_mean,precipitation_sum,rain_sum,snowfall_sum#hourly_weather_variables
-">Historical Weather API</a>
+    <a href="https://open-meteo.com/en/docs/historical-weather-api?bounding_box=52.27,13.16,52.77,13.66&start_date=2025-01-01&end_date=2025-12-31&timezone=America%2FNew_York&latitude=42.3584&longitude=-71.0598&hourly=&temperature_unit=fahrenheit&wind_speed_unit=ms&precipitation_unit=inch&daily=temperature_2m_mean,precipitation_sum,rain_sum,snowfall_sum#hourly_weather_variables">Historical Weather API</a>
     from Open-Meteo, which provides historical weather data for specific locations. We pulled daily weather data for Boston from
     January 1 to December 31, 2025, giving us 365 observations, with each row representing one day.
   </p>
   <p>
     The dataset captures daily precipitation conditions through measurements of total precipitation, rainfall, and snowfall,
-    all expressed in inches. Total precipitation represents the combined amount of rain and snow recorded throughout the day,
-    while the other two measurements distinguish between the contributions of each. We used these measurements to classify each
+    all in inches. Total precipitation is the combined amount of rain and snow recorded throughout the day,
+    while the other two measurements separate how much of each fell. We used these measurements to classify each
     day into one of four weather categories: dry, rainy, snowy, or mixed rain and snow. These categories allow us to examine how
     different precipitation conditions relate to MBTA service performance.
   </p>
